@@ -95,8 +95,10 @@ async function selectModel(client, session, model) {
   if (!option) throw new Error("Maple does not advertise model selection");
   const choices = option.options?.flatMap((item) => item.options ?? [item]) ?? [];
   if (!choices.some((item) => item.value === model)) throw new Error("Selected model is unavailable in Maple");
-  const result = await client.request("session/set_config_option", { sessionId: session.sessionId, configId: option.configId, value: model });
-  const confirmed = result.configOptions?.find((item) => item.configId === option.configId);
+  const configId = option.id ?? option.configId;
+  if (typeof configId !== "string" || !configId) throw new Error("Maple does not advertise a model configuration ID");
+  const result = await client.request("session/set_config_option", { sessionId: session.sessionId, configId, value: model });
+  const confirmed = result.configOptions?.find((item) => (item.id ?? item.configId) === configId);
   if (confirmed?.currentValue !== model) throw new Error("Maple did not confirm the selected model");
 }
 

@@ -49,7 +49,22 @@ test("model selection requires a supported ID and explicit confirmation", async 
   const session = { sessionId: "s", configOptions: [{ configId: "model", category: "model", options: [{ value: "chosen" }] }] };
   await selectModel(client, session, "chosen");
   assert.equal(calls[0].method, "session/set_config_option");
+  assert.equal(calls[0].params.configId, "model");
   assert.equal(calls[0].params.value, "chosen");
   await assert.rejects(selectModel(client, session, "unknown"), /unavailable/);
   await assert.rejects(selectModel({ request: async () => ({}) }, session, "chosen"), /did not confirm/);
+});
+
+test("model selection accepts ACP config option IDs and grouped choices", async () => {
+  const calls = [];
+  const session = { sessionId: "s", configOptions: [{ id: "model", category: "model", options: [{ group: "Provider", options: [{ value: "chosen" }] }] }] };
+  const client = { request: async (method, params) => {
+    calls.push({ method, params });
+    return { configOptions: [{ id: "model", currentValue: "chosen" }] };
+  } };
+  await selectModel(client, session, "chosen");
+  assert.deepEqual(calls, [{ method: "session/set_config_option", params: { sessionId: "s", configId: "model", value: "chosen" } }]);
+  await assert.rejects(selectModel({ request: async () => ({ configOptions: [{ id: "other", currentValue: "chosen" }] }) }, session, "chosen"), /did not confirm/);
+  await assert.rejects(selectModel(client, { ...session, configOptions: [{ category: "model", options: [{ value: "chosen" }] }] }, "chosen"), /configuration ID/);
+  assert.equal(calls.length, 1);
 });

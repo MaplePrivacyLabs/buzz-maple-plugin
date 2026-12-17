@@ -1,6 +1,6 @@
 # Maple Buzz plugin
 
-Standalone plugin for the stock Buzz public API, checked on 1.0.0 and 1.0.1.
+Standalone plugin for the stock Buzz public API, checked through 1.0.19.
 Keep runtime imports and third-party dependencies out of the built single-file
 module. Do not import
 private Buzz internals or change owner admission. Keep credentials, user

@@ -11,8 +11,10 @@ fully stress-tested integration.
 ## Quick start
 
 1. Install Buzz desktop and Maple Work **on the same computer**, and sign in to
-   both. Ensure `maple-agent` is available on the PATH used by Buzz. On macOS,
-   if `which maple-agent` prints nothing in Terminal, run:
+   both. In Maple Work 0.0.31 or later, open **Settings → General → Command line**
+   to install `maple-agent`. Ensure it is available on the PATH used by Buzz.
+   On older macOS installations, if `which maple-agent` prints nothing in
+   Terminal, run:
 
    ```sh
    if [ -x "/Applications/Maple Agent.app/Contents/MacOS/maple-agent" ]; then
@@ -23,7 +25,7 @@ fully stress-tested integration.
    fi
    ```
 
-   Buzz 1.0.3 searches `~/.local/bin` directly. Quit and reopen Buzz after
+   Buzz searches `~/.local/bin` directly. Quit and reopen Buzz after
    creating the link.
 2. In Buzz, open **Settings → Plugins → Manage plugins → Add**.
 3. Enter this repository URL and leave **Branch or tag** blank:
@@ -48,6 +50,12 @@ with the agent. Installing the plugin on a laptop runs Maple on that laptop.
 
 ## Requirements and limits
 
+- Checked with **Buzz desktop 1.0.19** and **Maple Work 0.0.31 build 1248**
+  on Linux: retained sign-in and agent registration, an owner DM reply, shell
+  execution, and attachment upload/download. The live Maple ACP check also
+  confirmed explicit model selection using its current configuration-option
+  IDs. Twelve protocol/lifecycle fixtures pass. Native Stop and interrupted-task
+  recovery have not been rechecked on these versions.
 - Checked with **Buzz desktop 1.0.3** and **Maple Work 0.0.24** on macOS 26 (Apple Silicon):
   install, direct and channel mentions, follow-ups, file reads and writes.
 - Checked with **Buzz desktop 1.0.0 and 1.0.1** and **Maple Work 0.0.23 build 950** on Linux.
